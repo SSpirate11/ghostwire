@@ -10,9 +10,7 @@ cover_image: https://raw.githubusercontent.com/SSpirate11/ghostwire/main/submiss
 
 The polished demo had already passed. Six Morse taps became a sixty-word message. The Safety Gate stopped every external action until a fresh dot confirmed it. The tests were green.
 
-Then I tried a second preset.
-
-Instead of `S O S`, GhostWire decoded fragments like `S T`.
+By that point, I had already moved on to recording the submission video. I clicked the `S O S` preset one more time to capture the abort flow—and GhostWire answered with fragments like `S T` instead.
 
 The problem was not the Morse table. It was time itself: while a user held a slow dash, the decoder kept counting that held time as silence. For a sufficiently slow motor response, the previous dot could be committed before the dash was released.
 
@@ -105,7 +103,7 @@ After confirmation, GhostWire can post to a randomized ntfy.sh topic, download a
 
 ## How Kiro shaped the build
 
-I did not want “built with AI” to mean “the model wrote many lines.” I wanted Kiro's features to change how decisions survived across the project.
+I'll be honest: I did not want “built with AI” to become a polite way of saying “the model wrote a lot of code and I hoped it worked.” I wanted Kiro's features to change how decisions survived across the project.
 
 | Kiro capability | Concrete artifact | What it changed |
 |---|---|---|
@@ -218,6 +216,8 @@ The public demo uses fictional contacts, addresses, medications, and medical not
 No login and no paid API key are required.
 
 ## What I learned
+
+What surprised me most was where the final accessibility bug appeared: not while I was implementing the decoder, but while I was producing the demo video. That changed how I think about “done.” A green suite matters, but representative behavior—and one more realistic attempt—matters just as much.
 
 The telegraph was not interesting because it was old. It was interesting because it proved that a constrained channel can still carry meaningful intent.
 
