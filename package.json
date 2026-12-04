@@ -11,6 +11,7 @@
   "bugs": {
     "url": "https://github.com/SSpirate11/ghostwire/issues"
   },
+  "homepage": "https://ghostwire-eight.vercel.app",
   "description": "GhostWire: the 1844 single-wire Morse telegraph resurrected as a one-button AI accessibility cockpit.",
   "engines": {
     "node": ">=20.9.0"

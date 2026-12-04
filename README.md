@@ -1,5 +1,7 @@
 # GhostWire
 
+[**Live application**](https://ghostwire-eight.vercel.app) · [**Public source**](https://github.com/SSpirate11/ghostwire) · [**MIT License**](LICENSE)
+
 **The 1844 single-wire Morse telegraph, resurrected as a one-button AI accessibility cockpit.**
 
 GhostWire lets a person with severe motor disability, tremor, or limited use of their hands turn a single binary switch into complete, grounded actions. A Spacebar, giant on-screen brass key, breath/hum, or deliberate blink feeds one timing engine. Two to four Morse letters can draft a caregiver alert, medication check-in, reschedule message with a calendar update, or room-comfort request.
