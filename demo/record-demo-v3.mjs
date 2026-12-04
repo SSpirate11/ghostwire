@@ -45,6 +45,7 @@ await page.evaluate(() => {
   const style = document.createElement("style");
   style.id = "gw-demo-style";
   style.textContent = `
+    html,body,body *{cursor:none!important}
     #gw-demo-cursor{position:fixed;z-index:2147483647;width:52px;height:62px;left:80px;top:80px;pointer-events:none;filter:drop-shadow(0 3px 2px #000);transition:transform .08s linear}
     #gw-demo-cursor svg{width:100%;height:100%;display:block}
     #gw-demo-chapter{position:fixed;z-index:2147483646;top:28px;right:32px;padding:13px 20px;border:1px solid rgba(236,197,102,.72);border-radius:999px;background:rgba(6,5,7,.92);box-shadow:0 10px 35px rgba(0,0,0,.6);color:#f5dc9c;font:600 16px ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;pointer-events:none;backdrop-filter:blur(8px)}
@@ -85,6 +86,7 @@ try {
 }
 await page.getByRole("heading", { name: "Switch inputs" }).evaluate((element) => element.scrollIntoView({ behavior: "instant", block: "center" }));
 await page.waitForTimeout(250);
+await page.evaluate(() => { const cursor = document.getElementById("gw-demo-cursor"); if (cursor) cursor.style.visibility = "hidden"; });
 const sensorProofBuffer = await page.screenshot();
 const sensorProofDataUrl = `data:image/png;base64,${sensorProofBuffer.toString("base64")}`;
 await preMicCard.getByRole("button", { name: "On" }).click();
@@ -93,6 +95,11 @@ await Promise.all([
   preMicCard.getByRole("button", { name: "Enable" }).waitFor(),
   preBlinkCard.getByRole("button", { name: "Enable" }).waitFor(),
 ]);
+await page.getByRole("heading", { name: "Brass key & cathode scope" }).evaluate((element) => element.scrollIntoView({ behavior: "instant", block: "center" }));
+await page.waitForTimeout(250);
+const engineProofBuffer = await page.screenshot();
+const engineProofDataUrl = `data:image/png;base64,${engineProofBuffer.toString("base64")}`;
+await page.evaluate(() => { const cursor = document.getElementById("gw-demo-cursor"); if (cursor) cursor.style.visibility = "visible"; });
 
 const timelineStartedAt = Date.now();
 let calendarFile = null;
@@ -242,19 +249,11 @@ await scene("sensors", async () => {
 });
 
 await scene("engine", async () => {
-  await appZoom(1, "50% 45%", false);
-  await cutTo(page.getByRole("heading", { name: "Brass key & cathode scope" }));
-  await appZoom(1.12, "34% 42%");
-  await moveCursorTo(page.getByTestId("telegraph-key"));
-  await page.evaluate(() => {
-    const main = document.querySelector("main");
-    if (!(main instanceof HTMLElement)) return;
-    const badge = document.createElement("div");
-    badge.id = "gw-pipeline-badge";
-    Object.assign(badge.style,{position:"fixed",left:"550px",bottom:"60px",zIndex:"200",padding:"16px 24px",border:"1px solid #55e29477",borderRadius:"12px",background:"#060507ee",color:"#c6fbdc",font:"600 17px ui-monospace,monospace"});
-    badge.textContent="SPACE · TOUCH · BREATH · BLINK  →  PULSE NORMALIZER  →  MORSE";
-    document.body.appendChild(badge);
-  });
+  await showOverlay(`<style>.gw-engine-proof{height:100%;background:#060507;overflow:hidden;display:grid;place-items:center}.gw-engine-proof img{width:100%;height:100%;object-fit:cover}.gw-pipeline{position:absolute;left:520px;bottom:64px;padding:16px 24px;border:1px solid #55e29477;border-radius:12px;background:#060507ee;color:#c6fbdc;font:600 17px ui-monospace,monospace;letter-spacing:.04em}</style><section class="gw-engine-proof"><img src="${engineProofDataUrl}"><div class="gw-pipeline">SPACE · TOUCH · BREATH · BLINK  →  PULSE NORMALIZER  →  MORSE</div></section>`, { zoom: 1.05, origin: "34% 44%" });
+  await page.waitForFunction(() => document.querySelector("#gw-overlay img")?.complete, { timeout: 5000 });
+  await moveCursor(390, 560);
+  await page.waitForTimeout(2600);
+  await moveCursor(890, 575);
 });
 
 await scene("specs", async () => {
