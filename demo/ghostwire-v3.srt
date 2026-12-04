@@ -7,8 +7,8 @@ For someone with a severe motor disability or tremor, a mouse, touchscreen, mult
 Most interfaces still ask the person to adapt to the machine.
 
 3
-00:00:12,400 --> 00:00:20,464
-GhostWire starts from a different promise: one reliable switch should be enough to communicate, reach a caregiver, change a schedule, or control a room.
+00:00:12,400 --> 00:00:20,650
+To solve that, GhostWire resurrects the eighteen forty-four single-wire Morse telegraph, rebuilding one reliable switch to trigger complete modern actions.
 
 4
 00:00:20,800 --> 00:00:26,689
