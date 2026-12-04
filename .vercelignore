@@ -1,0 +1,15 @@
+.git/
+.github/
+.kiro/
+demo/
+mcp/
+tests/
+playwright-report/
+test-results/
+coverage/
+AGENTS.md
+README.md
+LICENSE
+playwright.config.ts
+vitest.config.ts
+.env*

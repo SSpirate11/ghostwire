@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify Morse safety invariants",
+      "trigger": "PostFileSave",
+      "description": "Run all Vitest safety and signal tests after TypeScript library changes.",
+      "matcher": "^src/lib/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npx vitest run",
+        "timeout": 120
+      }
+    }
+  ]
+}

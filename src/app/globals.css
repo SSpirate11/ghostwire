@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian-950: #060507;
+  --color-obsidian-900: #0c0b0e;
+  --color-obsidian-850: #121015;
+  --color-obsidian-800: #18161c;
+  --color-obsidian-700: #24212a;
+  --color-obsidian-600: #34303b;
+  --color-obsidian-500: #4a4552;
+
+  --color-brass-100: #fbefcf;
+  --color-brass-200: #f5dc9c;
+  --color-brass-300: #ecc566;
+  --color-brass-400: #dfa93c;
+  --color-brass-500: #c68b25;
+  --color-brass-600: #9a6a1a;
+  --color-brass-700: #6c4913;
+  --color-brass-800: #3f2a0b;
+
+  --color-phosphor-200: #c6fbdc;
+  --color-phosphor-300: #92f2bb;
+  --color-phosphor-400: #55e294;
+  --color-phosphor-500: #27c472;
+
+  --color-signal-300: #ffa79c;
+  --color-signal-400: #ff7a6b;
+  --color-signal-500: #f2533f;
+
+  --color-parchment: #efe6d2;
+  --color-ash: #b9b2a6;
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--color-obsidian-950);
+  color: var(--color-parchment);
+}
+
+body {
+  background-image:
+    radial-gradient(1200px 600px at 15% -10%, rgb(198 139 37 / 0.14), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgb(39 196 114 / 0.06), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Brass plate panels */
+.panel {
+  border: 1px solid rgb(223 169 60 / 0.18);
+  background: linear-gradient(180deg, rgb(24 22 28 / 0.92), rgb(12 11 14 / 0.92));
+  box-shadow:
+    inset 0 1px 0 rgb(245 220 156 / 0.06),
+    0 20px 40px -24px rgb(0 0 0 / 0.8);
+  border-radius: 1rem;
+}
+
+.rivet {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #f5dc9c, #6c4913 70%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
+}
+
+.brass-text {
+  background: linear-gradient(180deg, #fbefcf 0%, #ecc566 45%, #c68b25 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Visible focus for every interactive element */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-brass-300);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+@keyframes gate-arm {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.gate-arm-bar {
+  transform-origin: left;
+  animation: gate-arm 400ms linear forwards;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(242 83 63 / 0.45); }
+  100% { box-shadow: 0 0 0 18px rgb(242 83 63 / 0); }
+}
+.gate-pulse {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

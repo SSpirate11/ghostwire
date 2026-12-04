@@ -1,0 +1,111 @@
+1
+00:00:00,100 --> 00:00:07,070
+Most digital interfaces assume you can point accurately, type with several fingers, or speak continuously.
+
+2
+00:00:07,020 --> 00:00:17,957
+For people with severe motor disabilities or tremor, those assumptions can make basic communication, caregiver contact, and environmental control exhausting or impossible.
+
+3
+00:00:19,100 --> 00:00:26,246
+GhostWire resurrects the eighteen forty-four single-wire Morse telegraph as a one-button accessibility cockpit.
+
+4
+00:00:26,196 --> 00:00:34,525
+One switch can be a Spacebar, this large brass touch key, a breath or hum through the microphone, or an optional deliberate blink.
+
+5
+00:00:34,525 --> 00:00:37,419
+Every source feeds the same pulse normalizer.
+
+6
+00:00:38,100 --> 00:00:44,553
+This one-click demonstration sends realistic jittered timings through the exact engine used by a physical switch.
+
+7
+00:00:44,503 --> 00:00:55,155
+GhostWire rejects presses shorter than thirty-five milliseconds, learns this user's short, long, short rhythm, and continuously adapts the dot-and-dash boundary.
+
+8
+00:00:55,155 --> 00:00:57,737
+There is no rigid words-per-minute setting.
+
+9
+00:01:01,100 --> 00:01:15,828
+Six intentional taps decode as S R. GhostWire expands those two Morse letters into a complete reschedule message to Sarah, detects the dentist conflict, skips another occupied calendar slot, and prepares an updated calendar event.
+
+10
+00:01:15,778 --> 00:01:21,824
+Every name, event, endpoint, and preference cites an exact Context Memory ID.
+
+11
+00:01:21,824 --> 00:01:23,251
+Nothing is invented.
+
+12
+00:01:26,100 --> 00:01:29,238
+The resolver cannot send anything directly.
+
+13
+00:01:29,188 --> 00:01:31,742
+Every intent stops at this Safety Gate.
+
+14
+00:01:31,742 --> 00:01:34,569
+A new dot confirms, while a dash aborts.
+
+15
+00:01:34,569 --> 00:01:37,585
+This short press is the explicit confirmation.
+
+16
+00:01:37,585 --> 00:01:45,751
+For this recording, network delivery is in dry-run mode, but the same production path posts to the randomized ntfy topic.
+
+17
+00:01:45,751 --> 00:01:50,384
+The calendar update downloads, and every channel appears in the audit feed.
+
+18
+00:01:53,100 --> 00:01:56,157
+The same protection applies to urgent actions.
+
+19
+00:01:56,107 --> 00:02:03,593
+S O S prepares a priority-five alert to the grounded primary caregiver, but it still cannot bypass the user.
+
+20
+00:02:03,593 --> 00:02:06,623
+This time a deliberate dash cancels the intent.
+
+21
+00:02:06,623 --> 00:02:13,117
+Push, webhook, calendar, and local-log outputs remain untouched and are recorded as skipped.
+
+22
+00:02:16,100 --> 00:02:19,945
+Input modes are interchangeable without changing the workflow.
+
+23
+00:02:19,895 --> 00:02:25,642
+Breath input performs a two-second ambient calibration with a live decibel threshold.
+
+24
+00:02:25,642 --> 00:02:28,359
+Blink detection loads only when enabled.
+
+25
+00:02:28,359 --> 00:02:36,335
+Full Morse supports letters and numbers, while the user's validated Context Memory remains editable in local browser storage.
+
+26
+00:02:37,100 --> 00:02:48,295
+GhostWire was built with Kiro using requirements, design and task specs, always-on safety steering, test-on-save hooks, and a custom Context Graph MCP server.
+
+27
+00:02:48,245 --> 00:02:52,838
+It works without paid AI keys through a deterministic local resolver.
+
+28
+00:02:52,838 --> 00:02:57,525
+One switch, a few taps, and the user always keeps the final say.

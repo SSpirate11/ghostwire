@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Sync shorthand documentation",
+      "trigger": "PostFileSave",
+      "description": "Keep the README shorthand examples synchronized with Context Memory.",
+      "matcher": "^src/data/context\\.json$",
+      "action": {
+        "type": "agent",
+        "prompt": "src/data/context.json changed. Check whether the shorthand cheat-sheet examples in README.md still exactly match every shortcut code, Morse sequence, label, and grounded action in src/data/context.json. If they differ, update README.md without inventing records or values."
+      }
+    }
+  ]
+}

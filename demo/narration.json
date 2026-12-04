@@ -1,0 +1,50 @@
+[
+  {
+    "id": "problem",
+    "title": "THE PROBLEM",
+    "duration": 19,
+    "text": "Most digital interfaces assume you can point accurately, type with several fingers, or speak continuously. For people with severe motor disabilities or tremor, those assumptions can make basic communication, caregiver contact, and environmental control exhausting or impossible."
+  },
+  {
+    "id": "one-wire",
+    "title": "ONE SWITCH · FOUR MODES",
+    "duration": 19,
+    "text": "GhostWire resurrects the eighteen forty-four single-wire Morse telegraph as a one-button accessibility cockpit. One switch can be a Spacebar, this large brass touch key, a breath or hum through the microphone, or an optional deliberate blink. Every source feeds the same pulse normalizer."
+  },
+  {
+    "id": "calibration",
+    "title": "ADAPTIVE TREMOR CALIBRATION",
+    "duration": 23,
+    "text": "This one-click demonstration sends realistic jittered timings through the exact engine used by a physical switch. GhostWire rejects presses shorter than thirty-five milliseconds, learns this user's short, long, short rhythm, and continuously adapts the dot-and-dash boundary. There is no rigid words-per-minute setting."
+  },
+  {
+    "id": "grounding",
+    "title": "6 TAPS → A GROUNDED ACTION",
+    "duration": 25,
+    "text": "Six intentional taps decode as S R. GhostWire expands those two Morse letters into a complete reschedule message to Sarah, detects the dentist conflict, skips another occupied calendar slot, and prepares an updated calendar event. Every name, event, endpoint, and preference cites an exact Context Memory ID. Nothing is invented."
+  },
+  {
+    "id": "gate",
+    "title": "MANDATORY SAFETY GATE",
+    "duration": 27,
+    "text": "The resolver cannot send anything directly. Every intent stops at this Safety Gate. A new dot confirms, while a dash aborts. This short press is the explicit confirmation. For this recording, network delivery is in dry-run mode, but the same production path posts to the randomized ntfy topic. The calendar update downloads, and every channel appears in the audit feed."
+  },
+  {
+    "id": "abort",
+    "title": "DASH TO ABORT EVERYTHING",
+    "duration": 23,
+    "text": "The same protection applies to urgent actions. S O S prepares a priority-five alert to the grounded primary caregiver, but it still cannot bypass the user. This time a deliberate dash cancels the intent. Push, webhook, calendar, and local-log outputs remain untouched and are recorded as skipped."
+  },
+  {
+    "id": "modes",
+    "title": "MULTI-MODAL · LOCAL-FIRST",
+    "duration": 21,
+    "text": "Input modes are interchangeable without changing the workflow. Breath input performs a two-second ambient calibration with a live decibel threshold. Blink detection loads only when enabled. Full Morse supports letters and numbers, while the user's validated Context Memory remains editable in local browser storage."
+  },
+  {
+    "id": "kiro",
+    "title": "BUILT WITH KIRO · CONTROL STAYS HUMAN",
+    "duration": 23,
+    "text": "GhostWire was built with Kiro using requirements, design and task specs, always-on safety steering, test-on-save hooks, and a custom Context Graph MCP server. It works without paid AI keys through a deterministic local resolver. One switch, a few taps, and the user always keeps the final say."
+  }
+]

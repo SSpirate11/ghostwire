@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "user": {
+    "id": "user-self",
+    "name": "Alex Rivera",
+    "preferredName": "Alex",
+    "notes": "Lives with ALS (limb onset). Uses a single switch and breath input; speech is limited and tiring."
+  },
+  "contacts": [
+    {
+      "id": "contact-maria",
+      "name": "Maria Rivera",
+      "relationship": "Sister, primary caregiver",
+      "role": "caregiver",
+      "phone": "+1-555-0142",
+      "emergencyPriority": 1
+    },
+    {
+      "id": "contact-james",
+      "name": "James Okafor",
+      "relationship": "Home health aide (weekdays)",
+      "role": "caregiver",
+      "phone": "+1-555-0177",
+      "emergencyPriority": 2
+    },
+    {
+      "id": "contact-sarah",
+      "name": "Sarah Chen",
+      "relationship": "Close friend",
+      "role": "friend",
+      "phone": "+1-555-0119",
+      "emergencyPriority": null
+    },
+    {
+      "id": "contact-dr-patel",
+      "name": "Dr. Anika Patel",
+      "relationship": "Dentist",
+      "role": "clinician",
+      "phone": "+1-555-0163",
+      "emergencyPriority": null
+    }
+  ],
+  "medications": [
+    {
+      "id": "med-riluzole",
+      "name": "Riluzole",
+      "dose": "50 mg tablet",
+      "schedule": ["08:00", "20:00"],
+      "instructions": "Take on an empty stomach, 1 hour before breakfast.",
+      "notifyContactId": "contact-maria"
+    },
+    {
+      "id": "med-baclofen",
+      "name": "Baclofen",
+      "dose": "10 mg tablet",
+      "schedule": ["08:00", "14:00", "20:00"],
+      "instructions": "For muscle spasticity. May cause drowsiness.",
+      "notifyContactId": "contact-maria"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-dentist",
+      "title": "Dental cleaning with Dr. Patel",
+      "dayOffset": 1,
+      "start": "14:30",
+      "durationMin": 60,
+      "location": "Bright Smile Dental, 410 Elm Street",
+      "contactId": "contact-dr-patel"
+    },
+    {
+      "id": "event-sarah-coffee",
+      "title": "Coffee with Sarah",
+      "dayOffset": 1,
+      "start": "15:00",
+      "durationMin": 60,
+      "location": "Home (Sarah visiting)",
+      "contactId": "contact-sarah"
+    },
+    {
+      "id": "event-physio",
+      "title": "Physical therapy session",
+      "dayOffset": 2,
+      "start": "15:00",
+      "durationMin": 45,
+      "location": "Home visit",
+      "contactId": null
+    }
+  ],
+  "endpoints": {
+    "push": {
+      "id": "endpoint-ntfy",
+      "provider": "ntfy",
+      "topic": "",
+      "note": "Leave the topic empty to use the random per-session topic shown in the header."
+    },
+    "webhook": {
+      "id": "endpoint-webhook",
+      "url": "",
+      "note": "Optional HTTPS webhook (e.g. a webhook.site URL or a Home Assistant webhook)."
+    }
+  },
+  "room": {
+    "id": "room-bedroom",
+    "name": "Bedroom",
+    "comfortTempC": 22.5,
+    "fan": "low",
+    "webhookEndpointId": "endpoint-webhook"
+  },
+  "home": {
+    "id": "place-home",
+    "label": "Home",
+    "address": "27 Willow Lane, Apt 3B"
+  },
+  "medicalNotes": {
+    "id": "notes-medical",
+    "text": "ALS. Allergic to penicillin. Uses a BiPAP machine at night. Medication list is in the kitchen drawer."
+  },
+  "preferences": [
+    {
+      "id": "pref-reschedule",
+      "text": "When a meeting must move, keep the same time of day on the next day that has no conflict."
+    },
+    {
+      "id": "pref-tone",
+      "text": "Messages should be warm, brief and signed by Alex."
+    }
+  ],
+  "shortcuts": [
+    {
+      "id": "shortcut-sr",
+      "code": "SR",
+      "action": "RESCHEDULE",
+      "label": "Reschedule coffee with Sarah",
+      "contactId": "contact-sarah",
+      "eventId": "event-sarah-coffee",
+      "conflictEventId": "event-dentist"
+    },
+    {
+      "id": "shortcut-md",
+      "code": "MD",
+      "action": "MED_CHECKIN",
+      "label": "Log morning meds + caregiver check-in",
+      "contactId": "contact-maria",
+      "medicationIds": ["med-riluzole", "med-baclofen"],
+      "slot": "08:00"
+    },
+    {
+      "id": "shortcut-sos",
+      "code": "SOS",
+      "action": "SOS_ALERT",
+      "label": "Urgent alert to primary emergency contact"
+    },
+    {
+      "id": "shortcut-wt",
+      "code": "WT",
+      "action": "ROOM_COMFORT",
+      "label": "Warm the room to my comfort setting",
+      "roomId": "room-bedroom"
+    }
+  ]
+}

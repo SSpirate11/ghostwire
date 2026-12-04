@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "ghostwire": {
+      "command": "npx",
+      "args": [
+        "--no-install",
+        "tsx",
+        "mcp/ghostwire-server.ts"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "get_context_graph",
+        "simulate_tremor_taps"
+      ],
+      "disabledTools": []
+    }
+  }
+}
