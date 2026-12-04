@@ -1,105 +1,230 @@
-# Resurrecting the Single-Wire Telegraph with Kiro: Building GhostWire
+---
+title: The Dash That Broke My Morse Decoder: Building GhostWire with Kiro
+published: false
+description: How specs, steering, hooks, and MCP turned an 1844 telegraph into a one-switch accessibility cockpit—and caught the bug a polished demo missed.
+tags: kiro, accessibility, nextjs, webdev
+cover_image: https://raw.githubusercontent.com/SSpirate11/ghostwire/main/submission/assets/ghostwire-blog-cover.png
+---
 
-> This post was written as part of the Kiroween 2026 hackathon.
+> This article is being published as part of the **Kiroween 2026 hackathon**.
 
-In 1844, the Morse telegraph showed how much a person could communicate through one wire and two signal lengths. GhostWire asks what that idea could become today for someone who cannot reliably use a keyboard, touchscreen, mouse, or continuous speech.
+The polished demo had already passed. Six Morse taps became a sixty-word message. The Safety Gate stopped every external action until a fresh dot confirmed it. The tests were green.
 
-GhostWire is a one-button accessibility cockpit for people with severe motor disabilities, tremor, and hands-limited environments. A user can operate its primary workflow with only a Spacebar, a large on-screen brass key, a breath or hum, or an optional deliberate blink. Short and long presses become Morse dots and dashes. Two to four shorthand letters expand into complete, useful actions grounded in the user's own Context Memory.
+Then I tried a second preset.
 
-The live application is available at https://ghostwire-eight.vercel.app, and the public source is at https://github.com/SSpirate11/ghostwire.
+Instead of `S O S`, GhostWire decoded fragments like `S T`.
 
-## Why resurrect Morse?
+The problem was not the Morse table. It was time itself: while a user held a slow dash, the decoder kept counting that held time as silence. For a sufficiently slow motor response, the previous dot could be committed before the dash was released.
 
-Many digital products quietly assume accurate pointing, multiple fingers, sustained typing, or reliable speech. Those assumptions exclude people with ALS, cerebral palsy, spinal-cord injury, advanced tremor, and people whose hands are occupied by their environment.
+That bug became my clearest lesson from building GhostWire with Kiro: accessibility requirements cannot remain good intentions. They need to become specs, persistent steering, automated checks, and tools that expose the real state of the system.
 
-Morse is a useful starting point because it reduces input to a binary switch. GhostWire keeps that physical simplicity but removes the burden of spelling every sentence. For example, six intentional taps for S R can draft a warm reschedule message, identify a calendar conflict, find the next available day, and prepare an updated calendar file.
+![GhostWire blog cover](https://raw.githubusercontent.com/SSpirate11/ghostwire/main/submission/assets/ghostwire-blog-cover.png)
 
-The important part is that the user remains in control. The resolved action cannot send itself.
+## TL;DR
 
-## One timing engine for every switch
+- **GhostWire** resurrects the 1844 single-wire Morse telegraph as a one-button accessibility cockpit.
+- Spacebar, touch, breath/hum, and optional blink input all feed one adaptive timing engine.
+- Two to four Morse letters expand into useful actions grounded in typed Context Memory.
+- Every resolved action stops at a mandatory dot-confirm / dash-abort Safety Gate.
+- The deployed demo works with zero paid API keys.
+- Kiro specs, steering, hooks, and a custom MCP server shaped the implementation and helped catch failures beyond the happy path.
 
-Every input mode feeds the same pulse normalizer:
+**Try it:** https://ghostwire-eight.vercel.app<br>
+**Source:** https://github.com/SSpirate11/ghostwire
+
+## Why bring Morse back?
+
+Most interfaces quietly assume accurate pointing, several fingers, sustained typing, or continuous speech. Those assumptions exclude people with ALS, cerebral palsy, spinal-cord injury, advanced tremor, and anyone working in a hands-limited environment.
+
+The telegraph offers a different starting point: one binary switch and duration.
+
+GhostWire accepts input from:
 
 - Spacebar keydown and keyup
-- Pointer or touch input on the brass telegraph key
-- Web Audio RMS detection for breath and hum
-- Lazy-loaded MediaPipe blink detection
+- A large on-screen brass telegraph key
+- Breath or hum detected through Web Audio RMS
+- An optional deliberate blink using a lazy-loaded face model
 
-GhostWire does not use a fixed words-per-minute boundary. The user calibrates with short, long, short. The engine calculates a personal dot/dash threshold from those taps, derives letter and word gaps, rejects pulses shorter than thirty-five milliseconds, and continues adapting from confident presses.
+All four modes produce the same normalized pulse. That means the primary workflow does not change when the physical input changes.
 
-That distinction matters for people with tremor or slow motor response. The interface must adapt to the person rather than require the person to match a standard telegraph operator.
+![GhostWire cockpit](https://raw.githubusercontent.com/SSpirate11/ghostwire/main/submission/assets/ghostwire-cockpit.png)
 
-## Safety before automation
+## The user should not have to match the machine
 
-The core state sequence is:
+Traditional Morse training often starts with a fixed words-per-minute speed. That would defeat the point here.
 
-`IDLE → CALIBRATING → TAPPING → RESOLVING → SAFETY_GATE → DISPATCHED | ABORTED`
+GhostWire asks for three calibration taps: short, long, short. From those taps it learns a personal dot length, dash length, threshold, letter gap, word gap, and long-hold duration. Presses below thirty-five milliseconds are rejected as bounce or tremor noise. Confident later presses continue adapting the profile.
 
-Every resolved intent stops at `SAFETY_GATE`. A new dot confirms. A dash or long hold aborts. There is no timeout and no automatic confirmation.
+One of the requirements says, in effect:
 
-The protection exists at several layers. The controller validates the confirming press against the open gate. The client dispatcher checks that the confirmation belongs to the exact intent. The dispatch API rejects missing or malformed confirmation independently. Automated demo presets and tremor simulation also stop at the gate.
+> IF a press is shorter than 35 ms, THEN discard it as bounce and do not count it as a tap.
 
-After confirmation, GhostWire can send a real ntfy.sh push notification, download an RFC 5545 calendar update, call an optional public HTTPS webhook, or append a medication log. Each channel appears separately in the audit feed.
+That sentence became calibrator logic, oscilloscope behavior, unit tests, and a Kiro hook that reruns the signal suite when core TypeScript changes.
 
-## Grounding instead of invented memory
+## Six taps should create value, not just text
 
-GhostWire's Context Memory contains typed contacts, medications, schedules, events, endpoints, room settings, preferences, and shortcuts. Every record has an ID, and every resolved action returns citations with the exact IDs and snippets it used.
+The default mode is semantic shorthand. The seeded Context Memory defines:
 
-The application works without paid keys through a deterministic local resolver. If an OpenAI or Anthropic key is configured, the language model can improve the draft, but it cannot choose arbitrary endpoints. Its response must pass a strict schema and grounding check. Unknown IDs, recipients, names, phone numbers, URLs, times, doses, and temperatures cause the application to discard the draft and return to the deterministic plan.
+| Code | Morse | Action |
+|---|---|---|
+| `S R` | `... .-.` | Reschedule coffee with Sarah around a dentist conflict and prepare an `.ics` update |
+| `M D` | `-- -..` | Log the morning medication dose and draft a caregiver check-in |
+| `S O S` | `... --- ...` | Prepare a priority-five alert to the primary emergency contact |
+| `W T` | `.-- -` | Request the saved room comfort setting |
 
-## How Kiro changed the build process
+The resolver cannot invent the person, medication, schedule, event, or endpoint. Each output cites the exact Context Memory IDs it used.
 
-My favorite part of Kiro was not code completion. It was making the development process programmable.
+For `S R`, six intentional taps produce a full message, a push-notification plan, and a calendar update. In the current demo that is **6 taps → 60 words + push + `.ics`**.
 
-### Spec-driven development
+## The Safety Gate is not an AI suggestion
 
-I started with three linked documents under `.kiro/specs/ghostwire-cockpit/`:
+A generated message can be wrong even when it sounds polished. GhostWire therefore separates resolving from dispatching:
 
-1. Requirements expressed as user stories and acceptance criteria
-2. A design covering architecture, state transitions, data models, APIs, security, and testing
-3. An implementation plan traced back to those requirements
+```text
+IDLE
+  → CALIBRATING
+  → TAPPING
+  → RESOLVING
+  → SAFETY_GATE
+  → DISPATCHED | ABORTED
+```
 
-That structure kept the work focused. It also made safety requirements reviewable before implementation instead of discovering them after the UI was complete.
+Every resolved intent enters `SAFETY_GATE`. A new dot confirms. A dash or long hold aborts. There is no timeout and no auto-confirm path.
 
-### Always-on steering
+The protection is enforced three times:
 
-The workspace steering file defined engineering invariants:
+1. The controller checks that the confirming press began after the gate armed.
+2. The browser dispatcher validates the intent ID and gate nonce before any side effect.
+3. `/api/dispatch` independently rejects missing, malformed, dash, or different-intent confirmation.
 
-- Every primary workflow remains operable through one switch
-- Every resolved intent enters the Safety Gate
-- Timing boundaries remain adaptive
-- Personal facts must come from Context Memory
-- The demo must work without paid API keys
-- Signal and state behavior require automated tests
+Demo presets and tremor simulation also stop at the gate.
 
-Steering turned these constraints into persistent context for every change.
+![GhostWire Safety Gate](https://raw.githubusercontent.com/SSpirate11/ghostwire/main/submission/assets/ghostwire-safety-gate.png)
 
-### Agent hooks
+After confirmation, GhostWire can post to a randomized ntfy.sh topic, download an RFC 5545 calendar file, call an optional public HTTPS webhook, or append a local medication log. The audit feed reports every channel separately.
 
-Two Kiro hooks automate maintenance work. Changes under `src/lib/` run the Vitest suite, protecting timing, debounce, decoder, and Safety Gate behavior. Changes to `src/data/context.json` prompt Kiro to verify that the README shorthand documentation still matches the real records.
+## How Kiro shaped the build
 
-### A custom MCP server
+I did not want “built with AI” to mean “the model wrote many lines.” I wanted Kiro's features to change how decisions survived across the project.
 
-GhostWire includes a TypeScript MCP server with three tools:
+| Kiro capability | Concrete artifact | What it changed |
+|---|---|---|
+| Spec-driven development | `requirements.md`, `design.md`, `tasks.md` | Made accessibility, dispatch, grounding, and error behavior testable before implementation |
+| Always-on steering | `ghostwire-invariants.md` | Kept single-switch operation, adaptive timing, citations, and Safety Gate enforcement present during every change |
+| Agent hooks | `verify-morse-safety.json`, `sync-shorthand-docs.json` | Reran tests after core edits and kept the README shorthand table aligned with real memory records |
+| Custom MCP server | Context graph, tremor simulator, explicit ntfy test tool | Let Kiro inspect typed relationships and generate deterministic signal data instead of guessing |
+| Validation pass | Requirement-level inspection after implementation | Found the camera cancellation race, unsafe LLM fallback, and incomplete abort audit |
 
-- `get_context_graph` validates and summarizes Context Memory relationships
-- `simulate_tremor_taps` produces deterministic jittered timings for calibrator testing
-- `trigger_ntfy_test` performs an explicitly approved push-delivery test
+### Specs before components
 
-The first two tools are safe to auto-approve. The external notification tool deliberately requires approval.
+The spec has thirteen requirement groups. Each user story has acceptance criteria, and the design maps those criteria to framework-free TypeScript modules.
 
-## Bugs the process caught
+That mattered because “make it accessible” is too vague. “Every primary workflow must be operable through one binary switch” can be checked. “No timeout may leave `SAFETY_GATE`” can be checked. “Every personal fact must cite a real memory ID” can be checked.
 
-The structured workflow found issues that a polished screenshot would not reveal.
+The task plan then linked implementation work back to those requirements. It prevented the polished UI from becoming the definition of done.
 
-A validation pass caught a webcam lifecycle race where disabling the blink switch during model startup could allow the camera to reactivate later. Another check found that rejected language-model output could still influence a Full Morse dispatch plan. Both were fixed and covered by focused tests.
+### Steering as an engineering contract
 
-The automated demo recording exposed a subtler accessibility bug. The decoder continued counting silence while a slow dash was physically held. For a sufficiently slow user, that could commit the previous dot too early and split one intended letter into several. The controller now pauses letter-gap advancement while any switch remains held, and a regression test preserves the behavior.
+The always-included steering document made six rules persistent:
 
-## The result
+1. Single-switch accessibility first
+2. Mandatory one-tap Safety Gate
+3. Adaptive tremor calibration
+4. Zero hallucinated memory
+5. Key-free external dispatch support
+6. Strict stack and test requirements
 
-GhostWire now has thirty-six unit tests and two production-build Playwright flows. It runs with zero environment variables, generates a randomized session topic, and keeps microphone and camera permissions off until the user enables them.
+The most useful effect was refusal pressure. If a convenient implementation would weaken the gate or hardcode a timing boundary, the agent had to flag the conflict rather than quietly optimize around it.
 
-The project combines an old communication mechanism with current browser APIs, grounded intent resolution, and real output channels. The point is not to make the telegraph nostalgic. It is to recover the power of a minimal input channel and put it in service of user autonomy.
+### Hooks for maintenance, not decoration
 
-One switch. A few taps. The final say.
+One hook runs `npx vitest run` after Kiro saves a core library TypeScript file. Another notices changes to `src/data/context.json` and asks Kiro to compare the public shorthand examples against the actual shortcut records.
+
+Those workflows are small, but they protect two likely failure modes: signal regressions and documentation that drifts away from executable context.
+
+### MCP for typed evidence
+
+The custom TypeScript MCP server exposes three tools:
+
+- `get_context_graph` reads and validates `context.json`, then returns records and reference edges.
+- `simulate_tremor_taps` creates deterministic jitter, bounce, and press timings for the real calibrator.
+- `trigger_ntfy_test` sends a deliberately approved external test and is never auto-approved.
+
+The distinction matters. Read-only context and deterministic test data can be automatic. External side effects should remain explicit.
+
+## What the validation pass caught
+
+Three findings changed the product after it already looked finished.
+
+### 1. Camera startup could outlive “off”
+
+If a user disabled blink input while camera permission or the MediaPipe model was still loading, the asynchronous continuation could later restart the camera. A generation token now invalidates every older startup continuation, and a unit test verifies the track remains stopped.
+
+### 2. Rejected model output could retain influence
+
+In Full Morse mode, a rejected language-model draft could still leave behind its selected action or recipient. The fallback now restores the original deterministic baseline plan. Invented recipient names and ungrounded doses have direct regression tests.
+
+### 3. A held dash was being counted as silence
+
+This was the recording bug. The decoder receives a complete pulse only after release. While the switch was down, a regular timer still advanced the pending letter's silence gap. A slow dash plus the pause before it could exceed the learned letter gap.
+
+The fix is conceptually small:
+
+```ts
+this.normalizer.tick(now);
+
+if (this.state === "TAPPING" && this.normalizer.activeSource === null) {
+  this.handleDecoderEvents(this.decoder.tick(now));
+}
+```
+
+A held or release-debouncing switch has already ended the silence interval, even if its final duration is not known yet. A regression test now enters `R` with a deliberately slow dash and verifies that it remains `.-.`, not `E N`.
+
+This is why accessibility testing needs representative timing, not only representative strings.
+
+## What Kiro did—and what it never gets to do
+
+Kiro helped structure requirements, implement modules, create tools, review behavior, and diagnose failures.
+
+Kiro does **not** get authority to dispatch a user's intent.
+
+The deterministic resolver works without a model. Optional model output is treated as an untrusted draft. The Safety Gate remains a user-controlled state transition, not an AI confidence score.
+
+That boundary is the product.
+
+## Verification
+
+The current project has:
+
+- 36 Vitest unit tests
+- 2 production-build Playwright flows
+- Strict TypeScript and ESLint checks
+- A zero-environment-variable deployment path
+- Public HTTPS microphone and camera lifecycle tests
+- Real ntfy delivery and `.ics` download verification through the Safety Gate
+- A responsive Pixel 7 layout check
+
+The public demo uses fictional contacts, addresses, medications, and medical notes.
+
+## Try GhostWire in one minute
+
+1. Open https://ghostwire-eight.vercel.app.
+2. Click **Simulate Tremor Input**.
+3. Watch the scope reject bounce noise and learn the timing profile.
+4. Review the `S R` draft and exact memory citations.
+5. Tap a short dot to confirm, or hold for a dash to abort.
+6. Try breath/hum or optional blink input if your browser grants permission.
+
+No login and no paid API key are required.
+
+## What I learned
+
+The telegraph was not interesting because it was old. It was interesting because it proved that a constrained channel can still carry meaningful intent.
+
+Kiro was most valuable for the same reason. The strongest results came not from giving the agent unlimited freedom, but from giving it durable constraints, inspectable context, explicit tools, and tests that represented the user's body rather than an idealized input stream.
+
+GhostWire started as a resurrection project. It ended as a reminder: when software acts on someone's behalf, the final signal should still belong to them.
+
+**Live app:** https://ghostwire-eight.vercel.app<br>
+**GitHub:** https://github.com/SSpirate11/ghostwire<br>
+**Category:** Kiroween 2026 — Resurrection
