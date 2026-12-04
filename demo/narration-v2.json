@@ -1,0 +1,56 @@
+[
+  {
+    "id": "hook",
+    "title": "ONE SWITCH · FULL CONTROL",
+    "duration": 12,
+    "text": "Six taps can become a sixty-word action, but GhostWire never lets an AI send it. This is the eighteen forty-four telegraph rebuilt as a one-button accessibility cockpit."
+  },
+  {
+    "id": "inputs",
+    "title": "FOUR INPUT MODES · ONE TIMING LINE",
+    "duration": 17,
+    "text": "One timing line accepts Spacebar, touch, breath or hum, and optional blink input. Here the microphone completes its two-second ambient calibration while the camera model loads only after consent. Disable either sensor and its media track stops."
+  },
+  {
+    "id": "calibration",
+    "title": "REALISTIC TREMOR · ADAPTIVE TIMING",
+    "duration": 23,
+    "text": "Now a seeded tremor replay enters the same engine as a physical switch. GhostWire rejects bounce below thirty-five milliseconds, learns this user's short, long, short rhythm, and adapts the dot-dash threshold. There is no rigid words-per-minute boundary. The shorthand resolves only after the real pulse decoder recognizes S R."
+  },
+  {
+    "id": "grounding",
+    "title": "6 TAPS → A GROUNDED ACTION",
+    "duration": 28,
+    "text": "Those six taps become a complete reschedule action. The deterministic resolver finds Sarah, the coffee event, the dentist conflict, and another occupied time slot. It proposes the next conflict-free date, prepares a calendar update, and cites every exact Context Memory ID. No paid model key is required, and an optional model can never choose an ungrounded person, dose, schedule, or endpoint."
+  },
+  {
+    "id": "dispatch",
+    "title": "EXPLICIT DOT · REAL NTFY · REAL CALENDAR",
+    "duration": 27,
+    "text": "Every resolved intent stops here. The previous Morse tap cannot carry into confirmation, and there is no auto-confirm timeout. This new dot is the explicit decision. The public server posts to a randomized throwaway ntfy topic, the browser downloads a real RFC calendar file, and the audit feed records ntfy sent, calendar sent, and the unconfigured webhook skipped."
+  },
+  {
+    "id": "abort",
+    "title": "DASH TO ABORT EVERY OUTPUT",
+    "duration": 17,
+    "text": "Urgency does not weaken consent. S O S prepares a priority-five caregiver alert, but it still enters the same gate. This deliberate dash aborts. Push, webhook, calendar, and local log remain untouched, and the audit records the skipped outputs."
+  },
+  {
+    "id": "advanced",
+    "title": "FULL MORSE · MEMORY · MOBILE",
+    "duration": 20,
+    "text": "Shorthand is only the default. Full Morse decodes letters and numbers, supports long-hold backspace, and submits with the A R prosign. Context Memory is locally editable and validates every reference before saving. The same cockpit remains usable on a phone-sized screen without horizontal overflow."
+  },
+  {
+    "id": "kiro",
+    "title": "LIVE KIRO EVIDENCE",
+    "duration": 24,
+    "text": "The repository shows the actual Kiro artifacts: requirements, design and task specs, always-on engineering steering, and two post-save hooks. A custom MCP context graph validates four contacts, two medications, three events, and four shortcuts. Thirty-six unit tests and two browser flows protect the result."
+  },
+  {
+    "id": "close",
+    "title": "THE FINAL SIGNAL BELONGS TO THE USER",
+    "duration": 10,
+    "text": "GhostWire works with zero paid keys and real browser-native inputs. One switch, a few taps, and the user always keeps the final say."
+  }
+]

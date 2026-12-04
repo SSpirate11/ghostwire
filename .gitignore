@@ -18,7 +18,9 @@ next-env.d.ts
 # Generated demo media and recording intermediates
 # Keep narration.json, record-demo.mjs, captions, and the final thumbnail in Git.
 demo/audio/
+demo/audio-v2/
 demo/raw/
+demo/raw-v2/
 demo/test-count.ass
 demo/output/*.mp4
-demo/output/ghostwire-contact-sheet.jpg
+demo/output/*contact-sheet.jpg

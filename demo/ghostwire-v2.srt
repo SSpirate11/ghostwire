@@ -1,0 +1,119 @@
+1
+00:00:00,100 --> 00:00:05,494
+Six taps can become a sixty-word action, but GhostWire never lets an AI send it.
+
+2
+00:00:05,444 --> 00:00:11,076
+This is the eighteen forty-four telegraph rebuilt as a one-button accessibility cockpit.
+
+3
+00:00:12,100 --> 00:00:18,231
+One timing line accepts Spacebar, touch, breath or hum, and optional blink input.
+
+4
+00:00:18,181 --> 00:00:24,681
+Here the microphone completes its two-second ambient calibration while the camera model loads only after consent.
+
+5
+00:00:24,681 --> 00:00:28,115
+Disable either sensor and its media track stops.
+
+6
+00:00:29,100 --> 00:00:33,455
+Now a seeded tremor replay enters the same engine as a physical switch.
+
+7
+00:00:33,405 --> 00:00:42,471
+GhostWire rejects bounce below thirty-five milliseconds, learns this user's short, long, short rhythm, and adapts the dot-dash threshold.
+
+8
+00:00:42,471 --> 00:00:45,063
+There is no rigid words-per-minute boundary.
+
+9
+00:00:45,063 --> 00:00:49,813
+The shorthand resolves only after the real pulse decoder recognizes S R.
+
+10
+00:00:52,100 --> 00:00:55,442
+Those six taps become a complete reschedule action.
+
+11
+00:00:55,392 --> 00:01:02,839
+The deterministic resolver finds Sarah, the coffee event, the dentist conflict, and another occupied time slot.
+
+12
+00:01:02,839 --> 00:01:10,589
+It proposes the next conflict-free date, prepares a calendar update, and cites every exact Context Memory ID.
+
+13
+00:01:10,589 --> 00:01:18,694
+No paid model key is required, and an optional model can never choose an ungrounded person, dose, schedule, or endpoint.
+
+14
+00:01:20,100 --> 00:01:22,376
+Every resolved intent stops here.
+
+15
+00:01:22,326 --> 00:01:28,102
+The previous Morse tap cannot carry into confirmation, and there is no auto-confirm timeout.
+
+16
+00:01:28,102 --> 00:01:30,510
+This new dot is the explicit decision.
+
+17
+00:01:30,510 --> 00:01:44,102
+The public server posts to a randomized throwaway ntfy topic, the browser downloads a real RFC calendar file, and the audit feed records ntfy sent, calendar sent, and the unconfigured webhook skipped.
+
+18
+00:01:47,100 --> 00:01:49,455
+Urgency does not weaken consent.
+
+19
+00:01:49,405 --> 00:01:55,115
+S O S prepares a priority-five caregiver alert, but it still enters the same gate.
+
+20
+00:01:55,115 --> 00:01:57,115
+This deliberate dash aborts.
+
+21
+00:01:57,115 --> 00:02:03,642
+Push, webhook, calendar, and local log remain untouched, and the audit records the skipped outputs.
+
+22
+00:02:04,100 --> 00:02:06,218
+Shorthand is only the default.
+
+23
+00:02:06,168 --> 00:02:12,642
+Full Morse decodes letters and numbers, supports long-hold backspace, and submits with the A R prosign.
+
+24
+00:02:12,642 --> 00:02:17,905
+Context Memory is locally editable and validates every reference before saving.
+
+25
+00:02:17,905 --> 00:02:23,207
+The same cockpit remains usable on a phone-sized screen without horizontal overflow.
+
+26
+00:02:24,100 --> 00:02:34,100
+The repository shows the actual Kiro artifacts: requirements, design and task specs, always-on engineering steering, and two post-save hooks.
+
+27
+00:02:34,050 --> 00:02:41,734
+A custom MCP context graph validates four contacts, two medications, three events, and four shortcuts.
+
+28
+00:02:41,734 --> 00:02:45,681
+Thirty-six unit tests and two browser flows protect the result.
+
+29
+00:02:48,100 --> 00:02:52,402
+GhostWire works with zero paid keys and real browser-native inputs.
+
+30
+00:02:52,352 --> 00:02:56,892
+One switch, a few taps, and the user always keeps the final say.
