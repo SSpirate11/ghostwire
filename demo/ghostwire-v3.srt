@@ -1,0 +1,123 @@
+1
+00:00:00,100 --> 00:00:08,837
+For someone with a severe motor disability or tremor, a mouse, touchscreen, multi-key shortcut, or continuous speech can be an exhausting barrier.
+
+2
+00:00:08,787 --> 00:00:12,189
+Most interfaces still ask the person to adapt to the machine.
+
+3
+00:00:12,400 --> 00:00:20,464
+GhostWire starts from a different promise: one reliable switch should be enough to communicate, reach a caregiver, change a schedule, or control a room.
+
+4
+00:00:20,800 --> 00:00:26,689
+Spacebar, brass touch key, breath or hum, and optional blink become the same switch signal.
+
+5
+00:00:26,639 --> 00:00:31,086
+The microphone is calibrated; blink detection loaded only after consent.
+
+6
+00:00:31,400 --> 00:00:38,863
+The eighteen forty-four telegraph becomes an adaptive cockpit: one pulse line, two press lengths, and complete modern actions.
+
+7
+00:00:39,200 --> 00:00:42,841
+I began with Kiro requirements, design, and tasks.
+
+8
+00:00:42,791 --> 00:00:52,190
+Thirteen requirement groups turn single-switch access, thirty-five millisecond debounce, grounded memory, and dispatch consent into testable acceptance criteria.
+
+9
+00:00:52,500 --> 00:00:57,776
+The design fixes the pulse pipeline and legal state transitions before components exist.
+
+10
+00:00:57,726 --> 00:01:01,296
+Every resolved path must pass from resolving into the Safety Gate.
+
+11
+00:01:01,600 --> 00:01:12,128
+Always-on steering makes six invariants persistent: one-switch access, adaptive timing, grounded memory, key-free outputs, mandatory tests, and no automatic dispatch.
+
+12
+00:01:12,400 --> 00:01:20,789
+Two post-save hooks protect maintenance: core library edits rerun Vitest, and Context Memory edits trigger a documentation consistency check.
+
+13
+00:01:21,100 --> 00:01:29,549
+A custom MCP server validates the memory graph and generates deterministic tremor timings, giving Kiro typed evidence instead of guesses.
+
+14
+00:01:29,800 --> 00:01:32,504
+Now realistic jitter enters the real switch engine.
+
+15
+00:01:32,454 --> 00:01:35,927
+Pulses below thirty-five milliseconds are rejected as bounce.
+
+16
+00:01:35,927 --> 00:01:41,360
+Short, long, short learns this user's rhythm, and the dot-dash threshold keeps adapting.
+
+17
+00:01:42,100 --> 00:01:49,527
+Six intentional taps decode as S R and expand into a sixty-word reschedule action, push plan, and calendar update.
+
+18
+00:01:49,800 --> 00:01:59,066
+The resolver finds Sarah, the coffee event, the dentist conflict, and the next occupied slot, then cites every exact Context Memory ID it used.
+
+19
+00:01:59,400 --> 00:02:01,359
+The intent cannot send itself.
+
+20
+00:02:01,309 --> 00:02:04,950
+It stops here, with no timeout and no automatic confirmation.
+
+21
+00:02:05,300 --> 00:02:07,848
+Only this new dot authorizes execution.
+
+22
+00:02:07,798 --> 00:02:15,935
+The public server sends a real ntfy push to a randomized topic, downloads a real calendar update, and records every channel in the audit.
+
+23
+00:02:16,800 --> 00:02:20,634
+Next, S O S prepares a priority-five caregiver alert.
+
+24
+00:02:20,584 --> 00:02:22,687
+Urgency does not weaken consent.
+
+25
+00:02:22,687 --> 00:02:27,819
+A deliberate dash cancels it, sends nothing, and records every planned output as skipped.
+
+26
+00:02:28,600 --> 00:02:30,535
+Shorthand is only the default.
+
+27
+00:02:30,485 --> 00:02:35,533
+In Full Morse, four dots become H, and one long hold deletes it without another control.
+
+28
+00:02:36,100 --> 00:02:43,984
+Contacts, medications, schedules, events, and endpoints stay locally editable, with references validated before saving.
+
+29
+00:02:44,300 --> 00:02:49,492
+The same cockpit remains touch-friendly on a phone-sized screen, with no horizontal overflow.
+
+30
+00:02:49,800 --> 00:02:54,235
+For severe motor disability, one reliable signal can carry real agency.
+
+31
+00:02:54,185 --> 00:02:55,963
+The final say stays human.

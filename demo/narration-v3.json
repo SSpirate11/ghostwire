@@ -1,0 +1,116 @@
+[
+  {
+    "id": "problem",
+    "title": "THE ACCESS BARRIER",
+    "duration": 12.3,
+    "text": "For someone with a severe motor disability or tremor, a mouse, touchscreen, multi-key shortcut, or continuous speech can be an exhausting barrier. Most interfaces still ask the person to adapt to the machine."
+  },
+  {
+    "id": "promise",
+    "title": "ONE RELIABLE SWITCH SHOULD BE ENOUGH",
+    "duration": 8.4,
+    "text": "GhostWire starts from a different promise: one reliable switch should be enough to communicate, reach a caregiver, change a schedule, or control a room."
+  },
+  {
+    "id": "sensors",
+    "title": "FOUR INPUT MODES · ONE TIMING LINE",
+    "duration": 10.6,
+    "text": "Spacebar, brass touch key, breath or hum, and optional blink become the same switch signal. The microphone is calibrated; blink detection loaded only after consent."
+  },
+  {
+    "id": "engine",
+    "title": "THE 1844 TELEGRAPH · REBUILT",
+    "duration": 7.8,
+    "text": "The eighteen forty-four telegraph becomes an adaptive cockpit: one pulse line, two press lengths, and complete modern actions."
+  },
+  {
+    "id": "specs",
+    "title": "KIRO SPECS · INTENT BECOMES TESTABLE",
+    "duration": 13.3,
+    "text": "I began with Kiro requirements, design, and tasks. Thirteen requirement groups turn single-switch access, thirty-five millisecond debounce, grounded memory, and dispatch consent into testable acceptance criteria."
+  },
+  {
+    "id": "design",
+    "title": "DESIGN · ONE-WAY DATA AND STATE",
+    "duration": 9.1,
+    "text": "The design fixes the pulse pipeline and legal state transitions before components exist. Every resolved path must pass from resolving into the Safety Gate."
+  },
+  {
+    "id": "steering",
+    "title": "STEERING · RULES THAT CANNOT DRIFT",
+    "duration": 10.8,
+    "text": "Always-on steering makes six invariants persistent: one-switch access, adaptive timing, grounded memory, key-free outputs, mandatory tests, and no automatic dispatch."
+  },
+  {
+    "id": "hooks",
+    "title": "HOOKS · VERIFY CORE CHANGES",
+    "duration": 8.7,
+    "text": "Two post-save hooks protect maintenance: core library edits rerun Vitest, and Context Memory edits trigger a documentation consistency check."
+  },
+  {
+    "id": "mcp",
+    "title": "MCP · TYPED EVIDENCE",
+    "duration": 8.7,
+    "text": "A custom MCP server validates the memory graph and generates deterministic tremor timings, giving Kiro typed evidence instead of guesses."
+  },
+  {
+    "id": "calibration",
+    "title": "ADAPTIVE TREMOR CALIBRATION",
+    "duration": 12.3,
+    "text": "Now realistic jitter enters the real switch engine. Pulses below thirty-five milliseconds are rejected as bounce. Short, long, short learns this user's rhythm, and the dot-dash threshold keeps adapting."
+  },
+  {
+    "id": "shorthand",
+    "title": "6 TAPS → 60 WORDS",
+    "duration": 7.7,
+    "text": "Six intentional taps decode as S R and expand into a sixty-word reschedule action, push plan, and calendar update."
+  },
+  {
+    "id": "grounding",
+    "title": "ZERO HALLUCINATED MEMORY",
+    "duration": 9.6,
+    "text": "The resolver finds Sarah, the coffee event, the dentist conflict, and the next occupied slot, then cites every exact Context Memory ID it used."
+  },
+  {
+    "id": "gate",
+    "title": "MANDATORY SAFETY GATE",
+    "duration": 5.9,
+    "text": "The intent cannot send itself. It stops here, with no timeout and no automatic confirmation."
+  },
+  {
+    "id": "dispatch",
+    "title": "EXPLICIT DOT · REAL OUTPUTS",
+    "duration": 11.5,
+    "text": "Only this new dot authorizes execution. The public server sends a real ntfy push to a randomized topic, downloads a real calendar update, and records every channel in the audit."
+  },
+  {
+    "id": "abort",
+    "title": "DASH TO ABORT EVERYTHING",
+    "duration": 11.8,
+    "text": "Next, S O S prepares a priority-five caregiver alert. Urgency does not weaken consent. A deliberate dash cancels it, sends nothing, and records every planned output as skipped."
+  },
+  {
+    "id": "full",
+    "title": "FULL MORSE · LONG-HOLD BACKSPACE",
+    "duration": 7.5,
+    "text": "Shorthand is only the default. In Full Morse, four dots become H, and one long hold deletes it without another control."
+  },
+  {
+    "id": "memory",
+    "title": "EDITABLE CONTEXT MEMORY",
+    "duration": 8.2,
+    "text": "Contacts, medications, schedules, events, and endpoints stay locally editable, with references validated before saving."
+  },
+  {
+    "id": "mobile",
+    "title": "THE SAME SWITCH ON MOBILE",
+    "duration": 5.5,
+    "text": "The same cockpit remains touch-friendly on a phone-sized screen, with no horizontal overflow."
+  },
+  {
+    "id": "close",
+    "title": "CONTROL STAYS HUMAN",
+    "duration": 6.3,
+    "text": "For severe motor disability, one reliable signal can carry real agency. The final say stays human."
+  }
+]

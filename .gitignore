@@ -19,8 +19,10 @@ next-env.d.ts
 # Keep narration.json, record-demo.mjs, captions, and the final thumbnail in Git.
 demo/audio/
 demo/audio-v2/
+demo/audio-v3/
 demo/raw/
 demo/raw-v2/
+demo/raw-v3/
 demo/test-count.ass
 demo/output/*.mp4
 demo/output/*contact-sheet.jpg
